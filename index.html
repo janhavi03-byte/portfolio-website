@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Janhavi Singh | Portfolio</title>
+
+<style>
+/* ========== ROOT THEME ========== */
+:root {
+  --bg: #0f172a;
+  --card: #020617;
+  --text: #e5e7eb;
+  --accent: #38bdf8;
+}
+
+.light {
+  --bg: #f9fafb;
+  --card: #ffffff;
+  --text: #111827;
+  --accent: #2563eb;
+}
+
+/* ========== GLOBAL ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: 0.4s;
+}
+
+/* ========== NAVBAR ========== */
+nav {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(15,23,42,0.9);
+  backdrop-filter: blur(10px);
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+
+nav h1 {
+  color: var(--accent);
+}
+
+nav a {
+  color: var(--text);
+  margin-left: 20px;
+  text-decoration: none;
+}
+
+nav button {
+  margin-left: 20px;
+  padding: 6px 12px;
+  border: none;
+  background: var(--accent);
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ========== SECTIONS ========== */
+section {
+  min-height: 100vh;
+  padding: 120px 80px;
+  opacity: 0;
+  transform: translateY(50px);
+  transition: 1s;
+}
+
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h2 {
+  font-size: 36px;
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+p {
+  max-width: 600px;
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+/* ========== HERO ========== */
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 52px;
+}
+
+.hero span {
+  color: var(--accent);
+}
+
+.hero a {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 25px;
+  background: var(--accent);
+  color: black;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+/* ========== SKILLS ========== */
+.skills {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.skill {
+  background: var(--card);
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.skill:hover {
+  transform: translateY(-6px);
+}
+
+/* ========== PROJECTS ========== */
+.projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 25px;
+}
+
+.project {
+  background: var(--card);
+  padding: 25px;
+  border-radius: 12px;
+  transition: 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-8px);
+}
+
+/* ========== CONTACT ========== */
+.contact {
+  background: var(--card);
+  padding: 35px;
+  max-width: 400px;
+  border-radius: 15px;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 15px;
+  border: none;
+}
+
+/* ========== FOOTER ========== */
+footer {
+  text-align: center;
+  padding: 25px;
+  background: var(--card);
+}
+
+/* ========== MOBILE ========== */
+@media (max-width: 768px) {
+  section {
+    padding: 100px 30px;
+  }
+
+  nav {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <h1>Janhavi</h1>
+  <div>
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+    <button onclick="toggleTheme()">🌙</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div>
+    <h1>Hello, I’m <span>Janhavi Singh</span></h1>
+    <p>Full Stack Web Development Intern</p>
+    <a href="#" download>Download Resume</a>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2>About Me</h2>
+  <p>
+    Passionate Full Stack Web Development intern focused on building
+    modern, animated, user-friendly web applications.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2>Skills</h2>
+  <div class="skills">
+    <div class="skill">HTML</div>
+    <div class="skill">CSS</div>
+    <div class="skill">JavaScript</div>
+    <div class="skill">React</div>
+    <div class="skill">Git & GitHub</div>
+    <div class="skill">UI/UX</div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <h2>Projects</h2>
+  <div class="projects">
+    <div class="project">Portfolio Website</div>
+    <div class="project">Mini E-Commerce App</div>
+    <div class="project">AI Brand Re-Design</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2>Contact</h2>
+  <div class="contact">
+    <input placeholder="Your Name">
+    <input placeholder="Your Email">
+    <textarea placeholder="Message"></textarea>
+  </div>
+</section>
+
+<footer>
+  © 2025 Janhavi Singh
+</footer>
+
+<script>
+/* SCROLL ANIMATION */
+const sections = document.querySelectorAll("section");
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    if (sec.getBoundingClientRect().top < window.innerHeight / 1.2) {
+      sec.classList.add("show");
+    }
+  });
+});
+
+/* DARK / LIGHT MODE */
+function toggleTheme() {
+  document.body.classList.toggle("light");
+}
+</script>
+
+</body>
+</html>
